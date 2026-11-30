@@ -3,13 +3,14 @@ export interface Driver {
   name: string;
   team?: string;
   vehicle?: string;
+  photoUrl?: string;
 }
 
 export interface Vehicle {
   id: string;
   name: string;
-  type: 'motorcycle' | 'car';
-  maxLaps?: number;
+  specifications?: string;
+  photoUrl?: string;
 }
 
 export interface Track {

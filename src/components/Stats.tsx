@@ -2,9 +2,10 @@ import { Session } from '../types';
 
 interface StatsProps {
   sessions: Session[];
+  style?: React.CSSProperties;
 }
 
-export default function Stats({ sessions }: StatsProps) {
+export default function Stats({ sessions, style }: StatsProps) {
   const statsByDriver: Record<string, { total: number; avg: number; best: number; count: number }> = {};
 
   sessions.forEach(session => {
@@ -27,7 +28,7 @@ export default function Stats({ sessions }: StatsProps) {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div style={{ padding: '20px', ...style }}>
       <h3>Statistiche per Pilota</h3>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
